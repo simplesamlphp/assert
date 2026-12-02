@@ -6,10 +6,12 @@
         {
             "name": "Tim van Dijen",
             "email": "tvdijen@gmail.com"
+            "homepage": "https://www.buymeacoffee.com/tvdijen",
+            "role": "Main developer"
         },
         {
-            "name": "Jaime Perez Crespo",
-            "email": "jaimepc@gmail.com"
+            "name": "Jaime Pérez Crespo",
+            "role": "Former developer"
         }
     ],
     "require": {
