@@ -159,4 +159,31 @@ final class AssertTest extends TestCase
             'other' => [1, '1'],
         ];
     }
+
+
+    public function testCustomMessageIsUsedLiterally(): void
+    {
+        $this->expectException(AssertionFailedException::class);
+        $this->expectExceptionMessage("Attribute name `%'x100s` is invalid");
+
+        Assert::validURI('http://exa mple.com', "Attribute name `%'x100s` is invalid");
+    }
+
+
+    public function testEmptyMessageUsesDefaultTemplate(): void
+    {
+        $this->expectException(AssertionFailedException::class);
+        $this->expectExceptionMessageMatches('/is not a valid RFC3986 compliant URI/');
+
+        Assert::validURI('http://exa mple.com');
+    }
+
+
+    public function testMaliciousFormatInMessageDoesNotAllocate(): void
+    {
+        $this->expectException(AssertionFailedException::class);
+
+        // Message is used literally – must not trigger a huge allocation
+        Assert::validURI('http://exa mple.com', "%'x300000000s");
+    }
 }
