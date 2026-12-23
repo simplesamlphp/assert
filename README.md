@@ -38,6 +38,31 @@ only make sense for XML / SAML2 related things.
 
 Currently this library provides the following additional assertions:
 
+## Error messages
+
+When you pass a non-empty `$message` to any custom assertion, it is treated as a
+**complete message**. The library will not run it through `sprintf` or
+insert the failing value for you.
+
+- Prefer the library defaults when you have no special context:
+
+  ```php
+  Assert::validURI($value);           // uses the built-in template
+  ```
+
+- If you need a custom message, build the full string yourself:
+
+  ```php
+  Assert::validURI($value, "Attribute name `$name` is not a valid URI");
+  ```
+
+- Do not pass a format string that expects the library to fill placeholders:
+
+  ```php
+  // BAD – under the new contract the %s is left untouched
+  Assert::validURI($value, 'Bad URI: %s');
+  ```
+
 ### Assertions
 
 Method                                                                       | Description

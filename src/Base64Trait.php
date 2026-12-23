@@ -9,7 +9,6 @@ use InvalidArgumentException;
 use function base64_decode;
 use function base64_encode;
 use function filter_var;
-use function sprintf;
 use function strlen;
 
 /**
@@ -62,10 +61,9 @@ trait Base64Trait
         }
 
         if ($result === false) {
-            throw new InvalidArgumentException(sprintf(
-                $message ?: '\'%s\' is not a valid Base64 encoded string',
-                $value,
-            ));
+            throw new InvalidArgumentException(
+                self::formatMessage($message, '\'%s\' is not a valid Base64 encoded string', $value),
+            );
         }
 
         return $value;

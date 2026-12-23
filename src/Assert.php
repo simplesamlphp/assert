@@ -513,7 +513,11 @@ class Assert
                 throw new BadMethodCallException(sprintf("Assertion named `%s` does not exists.", $name));
             }
         } catch (InvalidArgumentException $e) {
-            throw new $exception($e->getMessage());
+            $msg = $e->getMessage();
+            if (strlen($msg) > 1024) {
+                $msg = substr($msg, 0, 1024) . '… [truncated]';
+            }
+            throw new $exception($msg);
         }
     }
 
@@ -596,5 +600,25 @@ class Assert
         }
 
         return strval($value);
+    }
+
+
+    /**
+     * Build the exception message under the new contract.
+     *
+     * - Non-empty $message → used as a complete literal (never sprintf'd).
+     * - Empty $message     → $defaultTemplate is sprintf'd with $value.
+     *
+     * @param string $message          Caller-supplied message (may be empty)
+     * @param string $defaultTemplate  Library default containing a single %s
+     * @param mixed  $value            Value to interpolate into the default only
+     */
+    protected static function formatMessage(string $message, string $defaultTemplate, mixed $value): string
+    {
+        if ($message !== '') {
+            return $message;
+        }
+
+        return sprintf($defaultTemplate, self::valueToString($value));
     }
 }

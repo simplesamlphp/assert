@@ -10,7 +10,6 @@ use Uri\Rfc3986\Uri;
 use Uri\WhatWg\InvalidUrlException;
 use Uri\WhatWg\Url;
 
-use function sprintf;
 use function strlen;
 use function substr;
 
@@ -37,20 +36,18 @@ trait URITrait
         try {
             self::$uri = new Uri($value);
         } catch (InvalidUriException $e) {
-            throw new InvalidArgumentException(sprintf(
-                $message ?: '\'%s\' is not a valid RFC3986 compliant URI',
-                $value,
-            ));
+            throw new InvalidArgumentException(
+                self::formatMessage($message, '\'%s\' is not a valid RFC3986 compliant URI', $value),
+            );
         }
 
         if (
             self::$uri->getScheme() !== 'urn'
             || self::$uri->getPath() !== substr($value, strlen(self::$uri->getScheme()) + 1)
         ) {
-            throw new InvalidArgumentException(sprintf(
-                $message ?: '\'%s\' is not a valid RFC8141 compliant URN',
-                $value,
-            ));
+            throw new InvalidArgumentException(
+                self::formatMessage($message, '\'%s\' is not a valid RFC8141 compliant URN', $value),
+            );
         }
 
         return $value;
@@ -64,17 +61,15 @@ trait URITrait
         try {
             self::$uri = new Url($value);
         } catch (InvalidUrlException $e) {
-            throw new InvalidArgumentException(sprintf(
-                $message ?: '\'%s\' is not a valid WhatWg compliant URI',
-                $value,
-            ));
+            throw new InvalidArgumentException(
+                self::formatMessage($message, '\'%s\' is not a valid WhatWg compliant URI', $value),
+            );
         }
 
         if (self::$uri->getScheme() !== 'http' && self::$uri->getScheme() !== 'https') {
-            throw new InvalidArgumentException(sprintf(
-                $message ?: '\'%s\' is not a valid WhatWg compliant URL',
-                $value,
-            ));
+            throw new InvalidArgumentException(
+                self::formatMessage($message, '\'%s\' is not a valid WhatWg compliant URL', $value),
+            );
         }
 
         return $value;
@@ -96,10 +91,9 @@ trait URITrait
             }
         }
 
-        throw new InvalidArgumentException(sprintf(
-            $message ?: '\'%s\' is not a valid RFC3986 compliant URI',
-            $value,
-        ));
+        throw new InvalidArgumentException(
+            self::formatMessage($message, '\'%s\' is not a valid RFC3986 compliant URI', $value),
+        );
     }
 
 
