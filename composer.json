@@ -22,7 +22,7 @@
         "ext-spl": "*",
         "ext-uri": "*",
 
-        "webmozart/assert": "~2.5"
+        "webmozart/assert": "~2.6"
     },
     "require-dev": {
         "ext-intl": "*",
