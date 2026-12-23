@@ -45,18 +45,21 @@ When you pass a non-empty `$message` to any custom assertion, it is treated as a
 insert the failing value for you.
 
 - Prefer the library defaults when you have no special context:
+
   ```php
   Assert::validURI($value);           // uses the built-in template
   ```
 
 - If you need a custom message, build the full string yourself:
+
   ```php
   Assert::validURI($value, "Attribute name `$name` is not a valid URI");
   ```
 
 - Do not pass a format string that expects the library to fill placeholders:
-  // BAD – under the new contract the %s is left untouched
+
   ```php
+  // BAD – under the new contract the %s is left untouched
   Assert::validURI($value, 'Bad URI: %s');
   ```
 
