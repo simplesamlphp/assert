@@ -24,6 +24,7 @@ jobs:
       - name: Lint markdown files
         uses: nosborn/github-action-markdown-cli@v3
         with:
+          config_file: tools/linters/.markdownlint.yaml
           files: .
           ignore_path: .markdownlintignore
 
