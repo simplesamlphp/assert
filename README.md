@@ -34,7 +34,7 @@ this much more appropriate for use in assertions.
 ## Custom Assertions
 
 Another reason to fork is the ability to add a few custom assertions that may
-only make sense for XML / SAML2 related things.
+only make sense for the SimpleSAMLphp-project.
 
 Currently this library provides the following additional assertions:
 
@@ -65,9 +65,9 @@ insert the failing value for you.
 
 ### Assertions
 
-Method                                                                       | Description
------------------------------------------------------------------------------|-----------------------------------------------------------------
-`validBase64($value, $message = '', ?Throwable $exception = null)`           | Check that a value is plausibly base64
-`validURI($value, $message = '', ?Throwable $exception = null)`              | Check that a value is a valid RFC3986 URI
-`validURL($value, $message = '', ?Throwable $exception = null)`              | Check that a value is a valid RFC2396 URL
-`validURN($value, $message = '', ?Throwable $exception = null)`              | Check that a value is a valid RFC8141 URN
+Method                                                                 | Description
+-----------------------------------------------------------------------|-----------------------------------------------
+`validBase64($value, $message = '', string $exception = '')`           | Check that a value is plausibly base64
+`validURI($value, $message = '', string $exception = '')`              | Check that a value is a valid RFC3986 URI
+`validURL($value, $message = '', string $exception = '')`              | Check that a value is a valid RFC2396 URL
+`validURN($value, $message = '', string $exception = '')`              | Check that a value is a valid RFC8141 URN

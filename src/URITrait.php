@@ -26,15 +26,13 @@ trait URITrait
      *          not handle any custom exception passed to it.                          *
      ***********************************************************************************/
 
-    private static Uri|Url $uri;
-
 
     /**
      */
-    protected static function validURN(string $value, string $message = ''): string
+    protected static function validURN(string $value, string $message = ''): Uri
     {
         try {
-            self::$uri = new Uri($value);
+            $uri = new Uri($value);
         } catch (InvalidUriException $e) {
             throw new InvalidArgumentException(
                 self::formatMessage($message, '\'%s\' is not a valid RFC3986 compliant URI', $value),
@@ -42,51 +40,51 @@ trait URITrait
         }
 
         if (
-            self::$uri->getScheme() !== 'urn'
-            || self::$uri->getPath() !== substr($value, strlen(self::$uri->getScheme()) + 1)
+            $uri->getScheme() !== 'urn'
+            || $uri->getPath() !== substr($value, strlen($uri->getScheme()) + 1)
         ) {
             throw new InvalidArgumentException(
                 self::formatMessage($message, '\'%s\' is not a valid RFC8141 compliant URN', $value),
             );
         }
 
-        return $value;
+        return $uri;
     }
 
 
     /**
      */
-    protected static function validURL(string $value, string $message = ''): string
+    protected static function validURL(string $value, string $message = ''): Url
     {
         try {
-            self::$uri = new Url($value);
+            $uri = new Url($value);
         } catch (InvalidUrlException $e) {
             throw new InvalidArgumentException(
                 self::formatMessage($message, '\'%s\' is not a valid WhatWg compliant URI', $value),
             );
         }
 
-        if (self::$uri->getScheme() !== 'http' && self::$uri->getScheme() !== 'https') {
+        if ($uri->getScheme() !== 'http' && $uri->getScheme() !== 'https') {
             throw new InvalidArgumentException(
                 self::formatMessage($message, '\'%s\' is not a valid WhatWg compliant URL', $value),
             );
         }
 
-        return $value;
+        return $uri;
     }
 
 
     /**
      */
-    protected static function validURI(string $value, string $message = ''): string
+    protected static function validURI(string $value, string $message = ''): Uri|Url
     {
         try {
-            self::$uri = new Url($value);
-            return $value;
+            $uri = new Url($value);
+            return $uri;
         } catch (InvalidUrlException $uri) {
             try {
-                self::$uri = new Uri($value);
-                return $value;
+                $uri = new Uri($value);
+                return $uri;
             } catch (InvalidUriException $uri) {
             }
         }
@@ -94,15 +92,5 @@ trait URITrait
         throw new InvalidArgumentException(
             self::formatMessage($message, '\'%s\' is not a valid RFC3986 compliant URI', $value),
         );
-    }
-
-
-    /**
-     * For convenience and efficiency, to get the Uri-object from the last assertion.
-     * @return \Uri\Rfc3986\Uri|\Uri\WhatWg\Url
-     */
-    public static function getUri(): Uri|Url
-    {
-        return self::$uri;
     }
 }

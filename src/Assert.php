@@ -4,24 +4,26 @@ declare(strict_types=1);
 
 namespace SimpleSAML\Assert;
 
+use ArgumentCountError;
 use BadMethodCallException; // Requires ext-spl
 use DateTime; // Requires ext-date
 use DateTimeImmutable; // Requires ext-date
 use InvalidArgumentException; // Requires ext-spl
 use Throwable;
 use UnitEnum;
+use ValueError;
 use Webmozart\Assert\Assert as Webmozart;
 
 use function array_pop;
 use function array_unshift;
 use function call_user_func_array;
 use function end;
+use function is_a;
 use function is_array;
 use function is_callable;
 use function is_object;
 use function is_resource;
 use function is_string;
-use function is_subclass_of;
 use function lcfirst;
 use function method_exists;
 use function preg_match; // Requires ext-pcre
@@ -441,15 +443,15 @@ use function strval;
  * @method static mixed allNullOrUuid(string[] $value, string $message = '', string $exception = '')
  * @method static mixed allNullOrThrows(\Closure[] $expression, string $class, string $message = '', string $exception = '')
  *
- * @method static mixed validBase64(mixed $value, string $message = '', string $exception = '')
- * @method static mixed validURN(mixed $value, string $message = '', string $exception = '')
- * @method static mixed validURI(mixed $value, string $message = '', string $exception = '')
- * @method static mixed validURL(mixed $value, string $message = '', string $exception = '')
- * @method static mixed nullOrValidBase64(mixed $value, string $message = '', string $exception = '')
- * @method static mixed nullOrValidURN(mixed $value, string $message = '', string $exception = '')
- * @method static mixed nullOrValidURI(mixed $value, string $message = '', string $exception = '')
- * @method static mixed nullOrValidURL(mixed $value, string $message = '', string $exception = '')
- * @method static mixed allValidBase64(mixed $value, string $message = '', string $exception = '')
+ * @method static string validBase64(mixed $value, string $message = '', string $exception = '')
+ * @method static \Uri\Rfc3986\Uri validURN(mixed $value, string $message = '', string $exception = '')
+ * @method static \Uri\Rfc3986\Uri|\Uri\WhatWg\Url validURI(mixed $value, string $message = '', string $exception = '')
+ * @method static \Uri\WhatWg\Url validURL(mixed $value, string $message = '', string $exception = '')
+ * @method static string nullOrValidBase64(mixed $value, string $message = '', string $exception = '')
+ * @method static ?\Uri\Rfc3986\Uri nullOrValidURN(mixed $value, string $message = '', string $exception = '')
+ * @method static \Uri\Rfc3986\Uri|\Uri\WhatWg\Url|null nullOrValidURI(mixed $value, string $message = '', string $exception = '')
+ * @method static ?\Uri\WhatWg\Url nullOrValidURL(mixed $value, string $message = '', string $exception = '')
+ * @method static string allValidBase64(mixed $value, string $message = '', string $exception = '')
  * @method static mixed allValidURN(mixed $value, string $message = '', string $exception = '')
  * @method static mixed allValidURI(mixed $value, string $message = '', string $exception = '')
  * @method static mixed allValidURL(mixed $value, string $message = '', string $exception = '')
@@ -472,7 +474,7 @@ class Assert
         $exception = AssertionFailedException::class;
 
         $last = end($arguments);
-        if (is_string($last) && class_exists($last) && is_subclass_of($last, Throwable::class)) {
+        if (is_string($last) && class_exists($last) && is_a($last, Throwable::class, true)) {
             $exception = $last;
             array_pop($arguments);
         }
@@ -512,12 +514,12 @@ class Assert
             } else {
                 throw new BadMethodCallException(sprintf("Assertion named `%s` does not exists.", $name));
             }
-        } catch (InvalidArgumentException $e) {
+        } catch (InvalidArgumentException | ArgumentCountError | ValueError $e) {
             $msg = $e->getMessage();
             if (strlen($msg) > 1024) {
                 $msg = substr($msg, 0, 1024) . '… [truncated]';
             }
-            throw new $exception($msg);
+            throw new $exception($msg, 0, $e);
         }
     }
 
