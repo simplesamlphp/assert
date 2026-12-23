@@ -40,7 +40,7 @@ Currently this library provides the following additional assertions:
 
 ## Error messages
 
-When you pass a non-empty `$message` to any assertion, it is treated as a
+When you pass a non-empty `$message` to any custom assertion, it is treated as a
 **complete message**. The library will not run it through `sprintf` or
 insert the failing value for you.
 
